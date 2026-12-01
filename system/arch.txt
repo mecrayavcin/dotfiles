@@ -98,7 +98,7 @@ arch-chroot /mnt
 # mkinitcpio hook’ları
 nvim /etc/mkinitcpio.conf
 HOOKS=() satirini bul, block ve filesystems arasina sd-encrypt lvm2 ekle!
-Hook icinde systemd sd-vconsole bulunmali.
+HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt lvm2 filesystems fsck) gibi
 
 # Timezone
 ln -sf /usr/share/zoneinfo/
@@ -109,14 +109,14 @@ ln -sf /usr/share/zoneinfo/America/Toronto /etc/localtime
 hwclock --systohc
 
 # Dil ve bolge secimi
-nvim /etc/locale-gen
+nvim /etc/locale.gen
 (/en_US ara en_US.UTF-8 ve en_US ISO-8859-1 hastegleri X kaldir kaydet)
 
 # Bolge kaydet
 locale-gen
 
 # Sistem lokal secme
-/etc/locale.conf
+nvim /etc/locale.conf
 (LANG=en_US.UTF-8 ekle kaydet cik)
 
 # Hostname girme
@@ -154,7 +154,7 @@ echo "rd.luks.name=$(blkid -s UUID -o value /dev/nvme0n1p3)=lvm"
 # Grub dosya ac
 nvim /etc/default/grub
 (GRUB_CMDLINE_LINUX="")
-(GRUB_CMDLINE_LINUX="rd.luks.name=UID=lvm root=/dev/volgroup0/lv_root") gibi
+(GRUB_CMDLINE_LINUX="rd.luks.name=UUID=lvm root=/dev/volgroup0/lv_root") gibi
 Brightness calismasi icin:
 (GRUB_CMDLINE_LINUX_DEFAULT="acpi-backlight=native" ekle
 
