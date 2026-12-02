@@ -1,8 +1,8 @@
 ---
 id: nvidia-guc-yonetimi
 aliases:
-  - nvidia power
-  - nvidia guc tasarrufu
+  - "nvidia power"
+  - "nvidia guc tasarrufu"
 tags:
   - arch
   - nvidia
@@ -21,7 +21,7 @@ Dort asamadan olusuyor. Sirayla uygula.
 
 ```bash
 # Nvidia surucusune "ince ayarli dinamik guc yonetimi" (0x02) secenegini verir
-echo 'options nvidia "NVreg_DynamicPowerManagement=0x02"' | sudo tee /etc/modprobe.d/nvidia-pm.conf
+echo 'options nvidia NVreg_DynamicPowerManagement=0x03' | sudo tee /etc/modprobe.d/nvidia-pm.conf
 ```
 
 ---
